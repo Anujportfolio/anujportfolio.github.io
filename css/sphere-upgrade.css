@@ -1,0 +1,272 @@
+/* ===================================================================
+   SPHERE UPGRADE — Cinematic sphere ↔ Works connection
+   Scope: #sp-upgrade (sphere tiles), .sw-section (Selected Works),
+          .sphere-flash (transition overlay), .sw-highlight (Works highlight)
+   Does NOT touch any other section's CSS.
+   =================================================================== */
+
+/* ---------- 1. SPHERE TILES (upgraded) ---------- */
+
+/* Tile base — override default tl2 sizing to 85×58 for cinematic feel */
+#ex #sp .tl2 {
+  width: var(--tw, 85px);
+  height: var(--th, 58px);
+  left: calc(var(--tw, 85px) / -2);
+  top: calc(var(--th, 58px) / -2);
+  cursor: pointer;
+  transition: opacity 0.5s cubic-bezier(.2,.7,.2,1);
+}
+
+#ex #sp .tl2 i {
+  transition: transform 0.5s cubic-bezier(.2,.7,.2,1),
+              filter 0.4s cubic-bezier(.2,.7,.2,1),
+              box-shadow 0.4s cubic-bezier(.2,.7,.2,1),
+              border-color 0.4s;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #060606;
+}
+
+#ex #sp .tl2:hover i,
+#ex #sp .tl2:focus-visible i,
+#ex #sp .tl2.hv i {
+  transform: translateZ(72px) scale(1.22);
+  filter: brightness(1.6) contrast(1.08);
+  border-color: #fff;
+  box-shadow: 0 20px 50px rgba(0,0,0,.85), 0 0 0 1.5px #fff, 0 0 24px rgba(255,255,255,.18);
+}
+
+/* Title label on sphere tiles */
+#ex #sp .tl2 i .sp-label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  padding: 10px 6px 5px;
+  font: 7px/1.2 'Space Mono', monospace;
+  letter-spacing: .06em;
+  background: linear-gradient(to top, rgba(0,0,0,.85), transparent);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+#ex #sp .tl2:hover i .sp-label,
+#ex #sp .tl2:focus-visible i .sp-label,
+#ex #sp .tl2.hv i .sp-label {
+  opacity: 1;
+}
+
+/* Stagger entrance animation for sphere tiles */
+@keyframes sp-enter {
+  from { opacity: 0; transform: scale(.85) translateZ(-40px); }
+  to   { opacity: 1; }
+}
+
+#ex #sp .tl2.sp-ready {
+  animation: sp-enter 0.7s cubic-bezier(.2,.7,.2,1) both;
+}
+
+/* ---------- 2. CINEMATIC TRANSITION OVERLAY ---------- */
+
+.sphere-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0;
+  background: #000;
+  transition: opacity 0.18s cubic-bezier(.4,0,1,1);
+}
+
+.sphere-flash.flash-in {
+  opacity: 1;
+  transition: opacity 0.22s cubic-bezier(.4,0,1,1);
+}
+
+.sphere-flash.flash-out {
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0,0,.2,1);
+}
+
+/* Travelling tile clone — the tile that "flies" into the Works section */
+.sp-travel-clone {
+  position: fixed;
+  z-index: 9100;
+  pointer-events: none;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255,255,255,.8);
+  box-shadow: 0 20px 60px rgba(0,0,0,.9), 0 0 0 2px #fff;
+  will-change: transform, opacity, border-radius;
+  background: #060606;
+}
+
+.sp-travel-clone img,
+.sp-travel-clone video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes sp-travel {
+  0%   { opacity: 1; }
+  60%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.sp-travel-clone.travelling {
+  animation: sp-travel 0.9s cubic-bezier(.4,0,.2,1) both;
+}
+
+/* ---------- 3. WORKS PROJECT HIGHLIGHT ---------- */
+
+@keyframes sw-reveal {
+  0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0),   0 0 0 3px rgba(255,255,255,0); }
+  20%  { box-shadow: 0 0 60px 8px rgba(255,255,255,.22), 0 0 0 3px rgba(255,255,255,.9); }
+  60%  { box-shadow: 0 0 40px 4px rgba(255,255,255,.12), 0 0 0 2px rgba(255,255,255,.6); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0),   0 0 0 1px rgba(255,255,255,.18); }
+}
+
+@keyframes sw-scale-in {
+  0%   { transform: scale(1.06); filter: brightness(1.5); }
+  100% { transform: scale(1);    filter: brightness(1); }
+}
+
+.wm.sw-highlight {
+  animation: sw-scale-in 0.8s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.wm.sw-highlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: sw-reveal 1.4s cubic-bezier(.2,.7,.2,1) both;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Scroll indicator pulse when arriving at project */
+@keyframes sw-ping {
+  0%   { transform: scale(1);   opacity: .9; }
+  70%  { transform: scale(1.4); opacity: 0; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.wi2.sw-arrived .wm::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid rgba(255,255,255,.6);
+  border-radius: 4px;
+  animation: sw-ping 1s cubic-bezier(0,0,.2,1) 2;
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* ---------- 4. SELECTED WORKS SECTION ---------- */
+
+#work .wt span:first-child {
+  /* make the label feel more intentional */
+  letter-spacing: .18em;
+}
+
+/* Stagger entrance for Selected Works articles */
+@keyframes sw-art-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+#work .wp.sw-visible {
+  animation: sw-art-enter 0.75s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: calc(var(--sw-i, 0) * 120ms);
+}
+
+/* SEE ALL WORKS button — enhanced */
+#work #awb {
+  transition: letter-spacing .3s cubic-bezier(.2,.7,.2,1),
+              opacity .3s;
+}
+
+#work #awb:hover {
+  letter-spacing: .2em;
+}
+
+/* ---------- 5. SPHERE HOVER RIPPLE ---------- */
+
+@keyframes sp-ripple {
+  from { transform: scale(.8); opacity: .6; }
+  to   { transform: scale(2.2); opacity: 0; }
+}
+
+.sp-ripple {
+  position: absolute;
+  width: var(--tw, 85px);
+  height: var(--th, 58px);
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 5px;
+  pointer-events: none;
+  animation: sp-ripple 0.6s cubic-bezier(0,0,.4,1) both;
+  z-index: 1;
+  left: calc(var(--tw, 85px) / -2);
+  top: calc(var(--th, 58px) / -2);
+}
+
+/* ---------- 6. MOBILE RESPONSIVE ---------- */
+
+@media (max-width: 860px) {
+  #ex #sp .tl2 {
+    --tw: 68px;
+    --th: 46px;
+  }
+
+  #ex #sp .tl2:hover i,
+  #ex #sp .tl2:focus-visible i,
+  #ex #sp .tl2.hv i {
+    transform: translateZ(44px) scale(1.18);
+  }
+}
+
+@media (max-width: 480px) {
+  #ex #sp .tl2 {
+    --tw: 55px;
+    --th: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sphere-flash,
+  .sp-travel-clone,
+  .wm.sw-highlight,
+  .wi2.sw-arrived .wm::before,
+  #work .wp.sw-visible,
+  #ex #sp .tl2.sp-ready {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== SPHERE RESTORE (reference screenshot): solid ball, no see-through back tiles, lit from upper-left ===== */
+#ex #sp .tl2,#ex #sp .tl2 i{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#ex #sp .tl2.bk{opacity:0;visibility:hidden}
+#ex #sp .tl2 i{border:0;border-radius:2px;box-shadow:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .3s}
+#ex #sp .tl2:hover i,#ex #sp .tl2:focus-visible i,#ex #sp .tl2.hv i{transform:translateZ(18px) scale(1.12);border:0;box-shadow:0 0 0 1px #fff}
+#ex #sp .tl2 i .sp-label,#ex #sp .tl2 i span{display:none}
+#ex #sp .tl2:hover i span{display:block;font-size:6px;padding:2px 3px}
+#ex #gl::before{width:calc(var(--sr,150px)*2.45);background:radial-gradient(circle,rgba(255,255,255,.05),transparent 62%)}
+#ex #gl::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--sr,150px)*2.12);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:2;
+ background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 22%),radial-gradient(circle at 36% 30%,rgba(0,0,0,0) 38%,rgba(0,0,0,.5) 78%,rgba(0,0,0,.82) 100%)}

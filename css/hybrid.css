@@ -1,0 +1,97 @@
+/* ===== HYBRID PRODUCTION (#hy only) — loaded last so it overrides the older v4/v5 hybrid rules ===== */
+#hy{position:relative;padding-top:12vh;overflow:hidden}
+#hy .sh{margin-bottom:3vh}
+
+/* ---- heading: oversized editorial composition ---- */
+.hxH{position:relative;padding:0 2vw;margin-bottom:4vh;--hp:clamp(52px,14.6vw,330px)}
+.hxd{font-family:var(--f-head,"Archivo Black","Arial Black",Impact,sans-serif);text-transform:uppercase;letter-spacing:-.05em;line-height:.86;font-weight:400;white-space:nowrap;overflow:hidden;padding:.05em .02em .07em;margin:0}
+.hxd .hrv{display:block;transform:translateY(112%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#hy.in .hxd .hrv{transform:none}#hy.in .hxF .hrv{transition-delay:.12s}#hy.in .hxP .hrv{transition-delay:.22s}
+.hxA,.hxF{font-size:calc(var(--hp)*.36)}.hxP{font-size:var(--hp);margin-top:-.04em}
+.hxm1{display:flex;justify-content:space-between;gap:12px;font-size:9px;color:var(--g);padding-bottom:1.4vh;margin-bottom:1.6vh;border-bottom:1px solid var(--l);position:relative}
+.hxm1 span:nth-child(2){margin-right:auto;margin-left:18px}.hxrec{color:#fff;animation:hxb 1.4s steps(2) infinite}@keyframes hxb{50%{opacity:.25}}
+.hxm1::after{content:"";position:absolute;left:0;bottom:-3px;width:34px;height:5px;border-left:1px solid #fff;border-right:1px solid #fff}
+.hxr1{display:flex;align-items:flex-start;gap:2vw}
+.hxA{flex:none}
+.hxln{flex:1;align-self:flex-start;height:calc(var(--hp)*.36*.5);position:relative;min-width:20px}
+.hxln i{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.12));transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .5s}
+.hxln i::before,.hxln i::after{content:"";position:absolute;top:-3px;width:1px;height:7px;background:#fff}.hxln i::before{left:0}.hxln i::after{right:0}
+#hy.in .hxln i{transform:none}
+.hxfw{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.hxv{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.14em;margin-top:.4vh;padding:4px 8px;border:1px solid rgba(255,255,255,.4);position:relative;white-space:nowrap}
+.hxv b{font-weight:400;opacity:.7}.hxv u{text-decoration:none;color:var(--g)}
+.hxv::before{content:"";position:absolute;left:-5px;top:-5px;width:5px;height:5px;border-left:1px solid #fff;border-top:1px solid #fff}
+.hsp{padding:0 2vw;max-width:560px;color:var(--g);margin:0 0 3vh}
+
+/* ---- field ---- */
+#hs{height:100vh;height:100svh;min-height:560px;perspective:1100px;touch-action:pan-y;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.045),transparent 72%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,#030303;user-select:none;-webkit-user-select:none}
+#hs.drag{cursor:grabbing}
+#hf{pointer-events:none;display:flex;align-items:stretch;padding:40px 2vw 34px;box-sizing:border-box;transform-style:flat}
+
+/* ---- two-part field: PHOTOGRAPHY | GRAPHICS DESIGN ---- */
+.hxp{flex:1 1 0;min-width:0;display:flex;flex-direction:column;pointer-events:none}
+.hxph{flex:none;display:flex;align-items:center;gap:clamp(12px,1.7vw,30px);padding-bottom:clamp(14px,2.4vh,28px)}
+.hxpt{font-family:var(--f-head,"Archivo Black","Arial Black",Impact,sans-serif);text-transform:uppercase;letter-spacing:-.02em;line-height:1;font-weight:400;font-size:clamp(20px,2.15vw,40px);white-space:nowrap;overflow:hidden;padding:.06em 0 .1em;margin:0}
+.hxpt .hrv{display:block;transform:translateY(112%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#hy.in .hxpt .hrv{transform:none}#hy.in .hxp:last-child .hxpt .hrv{transition-delay:.14s}
+.hxpl{flex:1;min-width:16px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.14));transform-origin:left;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.2,.7,.2,1) .35s}
+#hy.in .hxpl{transform:none}
+.hxpc{flex:none;font-size:11px;letter-spacing:.1em;color:#fff;opacity:.85;white-space:nowrap}
+.hxpv{position:relative;flex:1 1 auto;min-height:0;perspective:1100px;overflow:hidden;contain:layout paint;touch-action:pan-y;pointer-events:none}
+.hxdv{flex:none;position:relative;width:1px;margin:0 clamp(22px,2.7vw,46px);pointer-events:none}
+.hxdv::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.5) 12%,rgba(255,255,255,.5) 88%,rgba(255,255,255,0));transform-origin:50% 0;transform:scaleY(0);transition:transform 1.5s cubic-bezier(.2,.7,.2,1) .25s}
+#hy.in .hxdv::before{transform:none}
+.hxdv b{position:absolute;left:50%;top:63%;width:30px;height:30px;margin:-15px 0 0 -15px;
+  background:radial-gradient(circle,#fff 0 1.6px,rgba(255,255,255,.38) 2.6px,transparent 9px),linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent) 50% 50%/100% 1px no-repeat,linear-gradient(transparent,rgba(255,255,255,.95),transparent) 50% 50%/1px 100% no-repeat;
+  opacity:0;transition:opacity 1s ease 1.1s;will-change:transform,opacity}
+#hy.in .hxdv b{opacity:1;animation:hxst 4.6s ease-in-out 2s infinite}
+@keyframes hxst{50%{transform:scale(.72);opacity:.55}}
+.hxi{pointer-events:auto;position:absolute;left:0;top:0;opacity:0;visibility:visible;outline:1px solid rgba(255,255,255,.16);outline-offset:-1px;box-shadow:0 22px 50px rgba(0,0,0,.7);will-change:transform,opacity;cursor:pointer;background:#0a0a0a;backface-visibility:hidden}
+.hxi:focus-visible{outline:1px solid #fff;outline-offset:3px}
+.hxm{position:absolute;inset:0;overflow:hidden}
+.hxm>*{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.hxm>img{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.hxm>img.rd{opacity:1}
+.hxi.hv .hxm>*,.hxi:focus-visible .hxm>*{transform:scale(1.03)}
+/* hover shadow: a pre-painted layer that only fades (opacity = compositor), instead of repainting a growing box-shadow */
+.hxi::before{content:"";position:absolute;inset:0;z-index:-1;box-shadow:0 46px 90px rgba(0,0,0,.85);opacity:0;transition:opacity .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.hxi.hv::before,.hxi:focus-visible::before{opacity:1}
+/* the field's vignette + grain overlay sat on top of the frames and dulled their colours */
+#hs::after{content:none}
+.hxl{position:absolute;left:0;bottom:0;z-index:2;max-width:100%;font-style:normal;font-size:9px;color:#fff;background:rgba(0,0,0,.62);padding:5px 7px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.hxk{position:absolute;right:5px;top:3px;z-index:2;font-weight:400;font-size:11px;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.8);opacity:.8;pointer-events:none}
+#hn{z-index:3}
+
+/* HUD */
+.hxhud{position:absolute;inset:0;z-index:5;pointer-events:none;font-size:9px;color:var(--g)}
+.hxhud>span{position:absolute}
+.hxc1,.hxc2,.hxc3,.hxc4{color:#fff;font-size:14px;line-height:1;opacity:.6}.hxc1{left:10px;top:8px}.hxc2{right:10px;top:8px}.hxc3{left:10px;bottom:22px}.hxc4{right:10px;bottom:22px}
+.hxxy{left:34px;top:10px}.hxhint{right:34px;top:10px;color:#fff;opacity:.55}
+.hxpg{position:absolute;left:2vw;right:2vw;bottom:12px;height:1px;background:rgba(255,255,255,.18)}
+.hxpg i{position:absolute;left:0;top:-1px;height:3px;background:#fff;width:20%;will-change:transform}
+.hxt{position:absolute;left:0;top:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform;
+  background:linear-gradient(#fff,#fff) 0 0/10px 1px no-repeat,linear-gradient(#fff,#fff) 0 0/1px 10px no-repeat,linear-gradient(#fff,#fff) 100% 0/10px 1px no-repeat,linear-gradient(#fff,#fff) 100% 0/1px 10px no-repeat,linear-gradient(#fff,#fff) 0 100%/10px 1px no-repeat,linear-gradient(#fff,#fff) 0 100%/1px 10px no-repeat,linear-gradient(#fff,#fff) 100% 100%/10px 1px no-repeat,linear-gradient(#fff,#fff) 100% 100%/1px 10px no-repeat}
+.hxt.on{opacity:.85}.hxt span{position:absolute;left:0;top:-15px;font-size:8px;color:#fff;white-space:nowrap}
+
+/* ---- expanded project view ---- */
+.hxo{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.92);overscroll-behavior:contain}
+.hxs{position:absolute;transform-origin:0 0;overflow:hidden;background:#0a0a0a;box-shadow:0 30px 90px rgba(0,0,0,.8);outline:1px solid rgba(255,255,255,.2);outline-offset:-1px;will-change:transform}
+.hxs>*{width:100%;height:100%;display:block;object-fit:cover}
+.hxcap{position:absolute;left:2vw;right:2vw;bottom:3vh;display:flex;justify-content:space-between;gap:12px;font-size:10px;color:var(--g)}
+.hxcap span:nth-child(2){color:#fff;flex:1;text-align:center}
+.hxcl{position:absolute;right:2vw;top:calc(env(safe-area-inset-top,0px) + 18px);font-size:10px;padding:8px 12px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.4);color:#fff;transition:background .25s,color .25s}
+.hxcl:hover{background:#fff;color:#000}
+.hxgo{position:absolute;left:2vw;top:calc(env(safe-area-inset-top,0px) + 18px);font-size:10px;padding:8px 12px;border:1px solid rgba(255,255,255,.4);color:#fff}.hxgo:hover{background:#fff;color:#000}
+
+/* ---- responsive ---- */
+@media(max-width:1024px){.hxH{--hp:clamp(52px,15vw,240px)}.hxhint{display:none}}
+@media(max-width:640px){#hy{padding-top:9vh}.hxA,.hxF{font-size:calc(var(--hp)*.4)}.hxm1 span:nth-child(2){display:none}.hxv u{display:none}.hxv{font-size:8px}#hs{min-height:520px}.hxxy{left:30px}.hxl{font-size:8px}}
+@media(max-width:760px){
+  #hs{height:auto;min-height:0}
+  #hf{position:relative;inset:auto;height:auto!important;flex-direction:column;padding:44px 4vw 40px}
+  .hxpv{flex:none;height:min(62svh,540px)}
+  .hxdv{width:auto;height:1px;margin:clamp(26px,7vw,40px) 0}
+  .hxdv::before{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5) 12%,rgba(255,255,255,.5) 88%,rgba(255,255,255,0));transform-origin:0 50%;transform:scaleX(0)}
+  #hy.in .hxdv::before{transform:none}
+  .hxdv b{left:63%;top:50%}
+}
+@media(prefers-reduced-motion:reduce){.hxpt .hrv{transform:none;transition:none}.hxpl,.hxdv::before{transform:none;transition:none}.hxdv b{opacity:1;animation:none;transition:none}.hxi::before{transition:none}.hxm>img{transition:none}.hxd .hrv{transform:none;transition:none}.hxln i{transform:none;transition:none}.hxrec{animation:none}.hxm>*{transition:none}}

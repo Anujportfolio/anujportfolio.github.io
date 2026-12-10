@@ -1,0 +1,64 @@
+/* ===== SMOOTH PASS (hero + global pointer effects) — loaded last ===== */
+
+/* ASCII "ANUJ": the old CSS drop-shadow filter forced the whole canvas to be re-filtered every frame.
+   The same "slightly heavier" look is now baked into the glyph atlas in js/main.js (heavy:true). */
+#hc{filter:none;will-change:transform;transform:translateZ(0)}
+#bg{will-change:transform;transform:translateZ(0)}
+
+/* Floating hero photos: the entrance is a slow zoom-settle (compositor-only: transform + opacity) */
+.hp{overflow:hidden;opacity:0;transition:opacity 1.2s cubic-bezier(.22,1,.36,1);backface-visibility:hidden}
+.hp.on{opacity:.92}
+.hp canvas{transform:scale(1.24);transition:transform 1.8s cubic-bezier(.16,1,.3,1);will-change:transform}
+.hp.on canvas{transform:none}
+
+/* Grid glow: replaces the full-screen CSS mask (#grid::after) that was repainted on every mouse move.
+   Now a small 340px layer moved with transforms only (see gridFx() in js/main.js). */
+#grid::after{display:none}
+#grid .gh{position:absolute;left:0;top:0;width:340px;height:340px;opacity:0;transition:opacity .35s;pointer-events:none;will-change:transform;
+  -webkit-mask-image:radial-gradient(170px circle at 170px 170px,#000,transparent);mask-image:radial-gradient(170px circle at 170px 170px,#000,transparent)}
+#grid .gi{position:absolute;left:0;top:0;width:348px;height:348px;will-change:transform;
+  background-image:linear-gradient(rgba(255,255,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.28) 1px,transparent 1px);background-size:8px 8px}
+
+/* custom cursor: GPU layer */
+#cu{will-change:transform}
+
+@media(prefers-reduced-motion:reduce){.hp,.hp canvas{transition:none}}
+
+/* ===== SMOOTH PASS 2 ===== */
+/* Cursor: ring (eased) + dot (near-instant), both compositor-only; hidden until the first pointer move */
+#cu{opacity:0;transition:width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),margin .28s cubic-bezier(.2,.8,.2,1),opacity .4s;contain:layout style}
+#cd{position:fixed;left:0;top:0;width:4px;height:4px;margin:-2px;background:#fff;z-index:99;pointer-events:none;mix-blend-mode:difference;opacity:0;will-change:transform;transition:opacity .4s}
+@media(hover:none){#cd{display:none}}
+
+/* Sphere tiles: 86 tiles used to carry filter:brightness() + 22px blurred shadows + opacity layers inside a preserve-3d scene
+   (each one became its own GPU render surface, re-rasterised every frame while the globe turned).
+   Depth shading is now a flat black overlay whose opacity follows the same --b value: no filters, no blur. */
+#ex #sp .tl2 i,#ex #sp .tl2:hover i,#ex #sp .tl2:focus-visible i,#ex #sp .tl2.hv i{filter:none!important}
+#ex #sp .tl2 i{box-shadow:none!important}
+#ex #sp .tl2 i::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(1 - var(--b,1));pointer-events:none;transition:opacity .3s}
+#ex #sp .tl2.bk{opacity:1!important;transition:none}
+#ex #sp .tl2.bk i::after{opacity:calc(1.12 - var(--b,1))}
+#ex #sp .tl2:hover i::after,#ex #sp .tl2:focus-visible i::after,#ex #sp .tl2.hv i::after{opacity:0}
+#ex #sp .tl2:hover i,#ex #sp .tl2:focus-visible i,#ex #sp .tl2.hv i{box-shadow:0 0 0 1px #fff!important}
+#ex #sp .tl2 img{will-change:auto}
+
+/* About page: the two full-screen blend layers (overlay grain + screen scanlines) forced the whole page to be re-blended every frame */
+.ab-grain{mix-blend-mode:normal!important;opacity:.07!important}
+.ab-scan{mix-blend-mode:normal!important}
+
+/* Logo (transparent PNG: ANUJ lettering + seated figure only) */
+.anuj-logo{display:inline-flex;align-items:center;line-height:0;transition:transform .6s cubic-bezier(.16,1,.3,1),filter .6s}
+.anuj-logo img{display:block;height:78px;width:auto;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 18px rgba(255,255,255,.16))}
+.anuj-logo:hover{transform:scale(1.06)}
+.ab-logo.anuj-logo img,.wkh .anuj-logo img{height:56px}
+@media(max-width:860px){.anuj-logo img{height:54px}.ab-logo.anuj-logo img,.wkh .anuj-logo img{height:42px}}
+@media(prefers-reduced-motion:reduce){.anuj-logo{transition:none}}
+
+/* Home logo lives outside the blended header so it keeps its real look; 1.5x bigger than before */
+#lgo{position:fixed;left:2vw;top:calc(10px + env(safe-area-inset-top,0px));z-index:61;transition:opacity 1.2s,transform .6s cubic-bezier(.16,1,.3,1)}
+body.ld #lgo{opacity:0}
+body:has(#ap.on) #lgo,body.wk-on #lgo{opacity:0;pointer-events:none}
+#lgo img{height:78px}
+@media(max-width:860px){#lgo{left:4vw}#lgo img{height:54px}}
+/* works header: no blend so the logo stays true */
+.wkh{mix-blend-mode:normal!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}
