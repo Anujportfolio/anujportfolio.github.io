@@ -1,0 +1,13 @@
+/* ===== WORKS PERFORMANCE PASS (loaded last) =====
+   1. card reveal ends with NO clip-path, so playing video is not masked every frame
+   2. no permanent will-change on the 22 inner layers, no blurred shadow transition
+   3. once the open animation is over, the home page underneath is not painted at all */
+#wk .wm{clip-path:inset(0 0 100% 0);transition:outline-color .2s}
+#wk .wi2.in .wm{clip-path:none;animation:wmrev 1.1s cubic-bezier(.77,0,.18,1) backwards}
+@keyframes wmrev{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+#wk .wmi{will-change:auto}
+#wk .wi2{contain:layout style}
+#wk .wm video,#wk .wm .phi{backface-visibility:hidden}
+#wk .wkh{transform:translateZ(0)}
+body.wk-on:not(:has(#wk.in)) main,body.wk-on:not(:has(#wk.in)) #bg,body.wk-on:not(:has(#wk.in)) #grid{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#wk .wi2.in .wm{animation:none}}
