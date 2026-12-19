@@ -1,0 +1,13 @@
+/* The Boom face is declared for all weights so the browser never fakes a bold; the real file renders at its own (SemiBold 600) weight.
+   Requested fonts. NO font files were supplied, so nothing here requests a URL (no 404s).
+   local() uses the fonts only if installed on the viewer's machine; otherwise the stacks fall through to the previous fonts.
+   TO ACTIVATE: put the files in assets/fonts/ and add, inside each @font-face src, BEFORE local():
+     Boom Sans UW        ->  url(../assets/fonts/BoomSans-UltraWide-SemiBold.woff2) format("woff2"),
+     TabloID Pxl Mono Fat->  url(../assets/fonts/TabloIDPxlMono-Fat.woff2) format("woff2"),                                   */
+@font-face{font-family:"Boom Sans UW";src:local("Boom Sans Ultra Wide Semi Bold"),local("BoomSans-UltraWide-SemiBold");font-weight:100 900;font-display:swap}
+@font-face{font-family:"TabloID Pxl Mono Fat";src:local("TabloID Pxl Mono Fat"),local("TabloIDPxlMono-Fat");font-weight:400 900;font-display:swap}
+:root{--f-head:"Boom Sans UW","Archivo Black","Arial Black",Impact,sans-serif;--f-body:"TabloID Pxl Mono Fat","IBM Plex Mono",ui-monospace,monospace;
+--hm:"TabloID Pxl Mono Fat","DotGothic16","IBM Plex Mono",ui-monospace,monospace;--xm:"TabloID Pxl Mono Fat","Space Mono",ui-monospace,monospace}
+body{font-family:var(--f-body)}#ex{--xm:"TabloID Pxl Mono Fat","Space Mono",ui-monospace,monospace}
+.d,.wkh .lg,.wkt h1,.wtx h3{font-family:var(--f-head)}
+#exh{font-family:"Boom Sans UW","Archivo X","Archivo Black",Impact,sans-serif}

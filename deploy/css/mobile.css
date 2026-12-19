@@ -1,0 +1,33 @@
+/* MOBILE PASS — phones & small tablets. Loaded last. */
+@media(max-width:860px){
+ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
+ /* header: logo (fixed, left) + nav never collide */
+ #hd{grid-template-columns:26vw auto 1fr;gap:3vw;padding:16px 4vw 12px;font-size:10px;line-height:15px;letter-spacing:.06em}
+ #hd .hc2{flex-direction:column;gap:0}
+ #lgo{top:calc(8px + env(safe-area-inset-top,0px))}
+ /* hero */
+ #hero .bl{left:4vw;bottom:calc(5vh + 64px);font-size:10px}#hero .br{left:4vw;right:4vw;bottom:4vh;font-size:9px;line-height:1.5;text-align:left}
+ /* selected works stage */
+ .wt{top:84px!important;font-size:10px}
+ #ws .xl{padding-left:4vw;padding-right:4vw}
+ /* expertise */
+ #ex{padding-top:11vh!important}#exh .exl{font-size:clamp(26px,9.2vw,44px)!important;line-height:1}
+ #rows{font-size:11px}
+ /* section labels */
+ .sh{font-size:10px;padding-left:4vw}
+ /* contact */
+ #cts{padding-left:3vw;padding-right:3vw}
+ .ct-info{flex-wrap:wrap;gap:4px 10px;font-size:11px}
+ /* footer */
+ #fin #fc{min-height:46vh}
+ /* About + Works get comfortable tap targets */
+ .ax-menu a,.wkh a{padding:6px 0}
+ .wkh{padding:12px 4vw!important}
+ /* smoother touch: no tap flash, no hover-only transforms stuck */
+ *{-webkit-tap-highlight-color:transparent}
+ #cu,#cd{display:none!important}
+}
+@media(max-width:480px){
+ #lgo img{height:50px}
+ .xft .xfb{font-size:30px}
+}
